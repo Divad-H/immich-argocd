@@ -20,7 +20,7 @@ spec:
           command: ['sh', '-c', 'until pg_isready -U "postgres" -h "immich-postgres.immich.svc.cluster.local" -p 5432; do echo waiting for postgres; sleep 2; done']
       containers:
         - name: immich-server
-          image: 'ghcr.io/immich-app/immich-server:release'
+          image: 'ghcr.io/immich-app/immich-server:v4'
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 2283
