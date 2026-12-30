@@ -4,6 +4,9 @@ metadata:
   name: immich-postgres
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
+    rollingUpdate: null
   selector:
     matchLabels:
       app: immich-postgres
@@ -16,7 +19,7 @@ spec:
         kubernetes.io/hostname: slave-pi-1
       containers:
         - name: immich-postgres
-          image: 'ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.2.0'
+          image: 'ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0'
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
